@@ -1,0 +1,143 @@
+/* Smart Taxi Driver · navy surfaces, restrained green, one typography scale. */
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-base: #15233A;
+    -fx-background: #101C32;
+    -fx-control-inner-background: #15233A;
+    -fx-accent: #20C878;
+    -fx-focus-color: #20C878;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: #FFFFFF;
+}
+#driver-root, .driver-login { -fx-background-color: #101C32; }
+.label { -fx-text-fill: #FFFFFF; }
+.secondary-text { -fx-text-fill: #A8B5C8; -fx-font-size: 12px; -fx-line-spacing: 3px; }
+.eyebrow { -fx-text-fill: #A8B5C8; -fx-font-size: 10px; -fx-font-weight: bold; }
+.footer-text { -fx-text-fill: #8193AD; -fx-font-size: 10px; }
+.card-title { -fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold; }
+.line-icon { -fx-fill: transparent; -fx-stroke: #A8B5C8; -fx-stroke-width: 1.65px; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.brand-mark { -fx-background-color: #20C878; -fx-background-radius: 13px; -fx-min-width: 42px; -fx-min-height: 42px; -fx-max-width: 42px; -fx-max-height: 42px; }
+.brand-mark .line-icon { -fx-stroke: #101C32; -fx-stroke-width: 2px; }
+.brand-name { -fx-font-size: 21px; -fx-font-weight: bold; }
+.brand-caption { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #A8B5C8; }
+.sidebar { -fx-background-color: #101C32; -fx-border-color: transparent #263650 transparent transparent; -fx-border-width: 0 1px 0 0; }
+.sidebar-scroll, .sidebar-scroll > .viewport, .order-scroll, .order-scroll > .viewport, .map-column-scroll, .map-column-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; -fx-background-insets: 0; }
+.profile-block { -fx-padding: 0 0 4px 0; }
+.portrait { -fx-background-color: #203851; -fx-background-radius: 22px; -fx-border-color: #36546B; -fx-border-radius: 22px; -fx-min-width: 66px; -fx-min-height: 66px; -fx-max-width: 66px; -fx-max-height: 66px; }
+.avatar { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #64D9A0; }
+.profile-name { -fx-font-size: 20px; -fx-font-weight: bold; -fx-line-spacing: 2px; }
+.vehicle-card, .shift-card { -fx-background-color: #15233A; -fx-background-radius: 15px; -fx-padding: 16px; -fx-border-color: #283A55; -fx-border-radius: 15px; }
+.vehicle-name { -fx-font-size: 14px; -fx-font-weight: bold; }
+.plate-label { -fx-background-color: #233650; -fx-background-radius: 6px; -fx-padding: 6px 10px; -fx-text-fill: #DFE8F4; -fx-font-size: 12px; -fx-font-weight: bold; }
+.total-value { -fx-font-size: 18px; -fx-font-weight: bold; }
+.status-pill { -fx-background-color: #263650; -fx-background-radius: 8px; -fx-padding: 7px 10px; -fx-text-fill: #A8B5C8; -fx-font-size: 11px; -fx-font-weight: bold; }
+.status-pill:positive { -fx-background-color: #163D35; -fx-text-fill: #50DC99; }
+.status-pill:warning { -fx-background-color: #443B2A; -fx-text-fill: #E8BC70; }
+.status-pill:danger { -fx-background-color: #432D3C; -fx-text-fill: #ED9D9F; }
+.workspace { -fx-background-color: #15233A; }
+.page-title { -fx-font-size: 25px; -fx-font-weight: bold; }
+.metric-card { -fx-background-color: #1B2B46; -fx-background-radius: 16px; -fx-padding: 17px 18px; -fx-border-color: #2A3D58; -fx-border-radius: 16px; }
+.earnings-card { -fx-background-color: linear-gradient(to right, #1B3541, #1B2B46); -fx-border-color: #2E544E; }
+.earnings-card .line-icon { -fx-stroke: #20C878; }
+.metric-caption { -fx-text-fill: #C0CCDC; -fx-font-size: 12px; }
+.metric-value { -fx-font-size: 28px; -fx-font-weight: bold; }
+.metric-detail { -fx-font-size: 10px; -fx-text-fill: #A8B5C8; }
+.map-card, .location-card, .order-panel { -fx-background-color: #1B2B46; -fx-background-radius: 18px; -fx-border-color: #2A3D58; -fx-border-radius: 18px; -fx-padding: 18px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 5); }
+.map-card { -fx-spacing: 12px; }
+.map-city { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #A8B5C8; -fx-background-color: #233650; -fx-background-radius: 6px; -fx-padding: 5px 8px; }
+.map-canvas-frame { -fx-background-color: #233650; -fx-background-radius: 12px; }
+.map-help, .route-status { -fx-text-fill: #A8B5C8; -fx-font-size: 10px; }
+.legend-dot { -fx-min-width: 8px; -fx-min-height: 8px; -fx-max-width: 8px; -fx-max-height: 8px; -fx-background-radius: 4px; }
+.legend-driver { -fx-background-color: #20C878; }
+.legend-pickup { -fx-background-color: #FFFFFF; -fx-border-color: #20C878; -fx-border-radius: 4px; -fx-border-width: 2px; }
+.legend-destination { -fx-background-color: #A8B5C8; }
+.legend-text { -fx-font-size: 10px; -fx-text-fill: #C0CCDC; }
+.location-card { -fx-padding: 15px 18px; }
+.gps-notice { -fx-text-fill: #A8B5C8; -fx-font-size: 11px; -fx-line-spacing: 3px; }
+.gps-notice:positive { -fx-text-fill: #61DCA1; }
+.gps-notice:warning { -fx-text-fill: #DDB575; }
+.manual-pane { -fx-text-fill: #C0CCDC; -fx-font-size: 11px; }
+.manual-pane > .title { -fx-background-color: #233650; -fx-background-radius: 8px; -fx-padding: 10px 12px; }
+.manual-pane > .title > .arrow-button .arrow { -fx-background-color: #A8B5C8; }
+.manual-pane > .content { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 14px 0 0 0; }
+.order-panel { -fx-padding: 22px; }
+.order-badge { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #A8B5C8; -fx-background-color: #233650; -fx-background-radius: 7px; -fx-padding: 7px 10px; }
+.order-badge:positive { -fx-text-fill: #61DCA1; -fx-background-color: #173F36; }
+.empty-order { -fx-padding: 55px 5px; }
+.empty-order .icon-box { -fx-min-width: 52px; -fx-min-height: 52px; -fx-max-width: 52px; -fx-max-height: 52px; -fx-background-color: #263B56; -fx-background-radius: 18px; }
+.empty-order .line-icon { -fx-stroke: #7291AD; }
+.empty-order-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-alignment: center; }
+.empty-order-copy { -fx-font-size: 12px; -fx-text-fill: #A8B5C8; -fx-text-alignment: center; -fx-line-spacing: 5px; }
+.passenger-avatar { -fx-background-color: #263C57; -fx-background-radius: 14px; -fx-min-width: 44px; -fx-min-height: 44px; -fx-max-width: 44px; -fx-max-height: 44px; }
+.passenger-name { -fx-font-size: 15px; -fx-font-weight: bold; }
+.route-stops { -fx-padding: 4px 0; }
+.stop-letter { -fx-min-width: 27px; -fx-min-height: 27px; -fx-max-width: 27px; -fx-max-height: 27px; -fx-alignment: center; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 9px; }
+.pickup-stop { -fx-background-color: #20C878; -fx-text-fill: #101C32; }
+.destination-stop { -fx-background-color: #344A68; -fx-text-fill: #FFFFFF; }
+.address-text { -fx-font-size: 13px; -fx-line-spacing: 3px; }
+.fare-card { -fx-padding: 16px; -fx-background-color: #15233A; -fx-background-radius: 12px; }
+.fare-value { -fx-font-size: 29px; -fx-font-weight: bold; }
+.step-number { -fx-min-width: 24px; -fx-min-height: 24px; -fx-max-width: 24px; -fx-max-height: 24px; -fx-alignment: center; -fx-background-color: #2D3F59; -fx-background-radius: 12px; -fx-text-fill: #A8B5C8; -fx-font-size: 10px; -fx-font-weight: bold; }
+.step-caption { -fx-font-size: 9px; -fx-text-fill: #8296B1; -fx-text-alignment: center; }
+.trip-step:positive .step-number { -fx-background-color: #20C878; -fx-text-fill: #101C32; }
+.trip-step:positive .step-caption { -fx-text-fill: #DCF8E9; }
+.button { -fx-background-color: #2A3E5A; -fx-background-radius: 10px; -fx-border-radius: 10px; -fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 12px 16px; -fx-cursor: hand; -fx-graphic-text-gap: 9px; -fx-background-insets: 0; -fx-border-width: 1px; -fx-border-color: transparent; }
+.button:hover { -fx-background-color: #344D6D; }
+.button:pressed { -fx-background-color: #22354D; -fx-translate-y: 1px; }
+.button:focused { -fx-border-color: #7CE8B4; }
+.button:disabled { -fx-opacity: 0.4; -fx-cursor: default; }
+.button .line-icon { -fx-stroke: #D3DFED; -fx-stroke-width: 1.8px; }
+.primary-button { -fx-background-color: #20C878; -fx-text-fill: #101C32; -fx-padding: 14px 16px; }
+.primary-button .line-icon { -fx-stroke: #101C32; -fx-stroke-width: 2px; }
+.primary-button:hover { -fx-background-color: #40D98E; }
+.primary-button:pressed { -fx-background-color: #16AF67; }
+.primary-button:warning { -fx-background-color: #223B41; -fx-border-color: #416960; -fx-text-fill: #72DFAB; }
+.primary-button:warning .line-icon { -fx-stroke: #72DFAB; }
+.primary-button:warning:hover { -fx-background-color: #2A4B49; }
+.secondary-button { -fx-background-color: #233650; -fx-border-color: #3A4F6A; }
+.quiet-button { -fx-background-color: transparent; -fx-text-fill: #A8B5C8; -fx-alignment: center-left; }
+.quiet-button:hover { -fx-background-color: #1B2B46; -fx-text-fill: #FFFFFF; }
+.trip-action { -fx-alignment: center-left; }
+.trip-action:disabled { -fx-opacity: 0.35; }
+.text-field { -fx-background-color: #15233A; -fx-background-radius: 10px; -fx-border-color: #364B68; -fx-border-radius: 10px; -fx-border-width: 1px; -fx-text-fill: #FFFFFF; -fx-prompt-text-fill: #8FA1B9; -fx-highlight-fill: #20C878; -fx-highlight-text-fill: #101C32; -fx-padding: 12px 14px; -fx-font-size: 13px; }
+.text-field:hover { -fx-border-color: #58708F; }
+.text-field:focused { -fx-border-color: #20C878; -fx-effect: dropshadow(gaussian, rgba(32,200,120,0.12), 8, 0, 0, 0); }
+.separator .line { -fx-border-color: #2A3D58 transparent transparent transparent; -fx-border-width: 1px 0 0 0; }
+.notice-error, .session-notice { -fx-background-color: #3B2C3B; -fx-background-radius: 10px; -fx-border-color: #754552; -fx-border-radius: 10px; -fx-padding: 12px 14px; -fx-text-fill: #F1B0B3; -fx-font-size: 12px; -fx-line-spacing: 4px; }
+.tooltip { -fx-background-color: #233650; -fx-background-radius: 7px; -fx-text-fill: #FFFFFF; -fx-font-size: 11px; -fx-padding: 9px 12px; }
+.scroll-bar { -fx-background-color: transparent; -fx-pref-width: 7px; -fx-pref-height: 7px; }
+.scroll-bar .track { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #39506D; -fx-background-radius: 5px; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: ""; }
+/* Sign-in screen */
+.driver-login { -fx-background-color: radial-gradient(center 17% 35%, radius 85%, #1B3545, #101C32); }
+.login-story { -fx-padding: 24px 12px; -fx-min-height: 440px; }
+.login-headline { -fx-font-size: 42px; -fx-font-weight: bold; -fx-line-spacing: 5px; }
+.login-intro { -fx-font-size: 15px; -fx-text-fill: #A8B5C8; -fx-line-spacing: 5px; }
+.login-card { -fx-background-color: #1B2B46; -fx-background-radius: 24px; -fx-border-color: #334864; -fx-border-radius: 24px; -fx-padding: 34px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 38, 0, 0, 14); }
+.login-icon { -fx-min-width: 46px; -fx-min-height: 46px; -fx-max-width: 46px; -fx-max-height: 46px; -fx-background-color: #1D443F; -fx-background-radius: 14px; }
+.login-icon .line-icon { -fx-stroke: #20C878; }
+.login-title { -fx-font-size: 26px; -fx-font-weight: bold; }
+.login-security { -fx-font-size: 10px; -fx-text-fill: #A8B5C8; }
+.login-card .separator { -fx-padding: 6px 0; }
+.login-card .login-security .line-icon { -fx-stroke: #A8B5C8; }
+/* Owned confirmation dialogs use the same theme without changing their result. */
+.driver-dialog { -fx-background-color: #1B2B46; -fx-padding: 16px; }
+.driver-dialog > .content.label { -fx-text-fill: #C8D4E4; -fx-padding: 20px 10px; -fx-font-size: 13px; }
+.driver-dialog:header .header-panel { -fx-background-color: #15233A; -fx-background-radius: 10px; }
+.driver-dialog:header .header-panel .label { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; }
+.driver-dialog .button:default { -fx-background-color: #20C878; -fx-text-fill: #101C32; }
+
+#driver-root:compact .workspace { -fx-padding: 20px; -fx-spacing: 16px; }
+#driver-root:compact .page-title { -fx-font-size: 21px; }
+#driver-root:compact .metric-card { -fx-padding: 12px 14px; -fx-spacing: 6px; }
+#driver-root:compact .metric-value { -fx-font-size: 25px; }
+#driver-root:compact .order-panel { -fx-padding: 17px; -fx-spacing: 14px; }
+#driver-root:compact .map-card { -fx-padding: 14px; -fx-spacing: 10px; }
+
+.connection-label { -fx-text-fill: #A8B5C8; -fx-font-size: 10px; }
+.connection-label:positive { -fx-text-fill: #63DCA1; }
+.connection-label:warning { -fx-text-fill: #DDB575; }
+.progress-indicator { -fx-progress-color: #101C32; }

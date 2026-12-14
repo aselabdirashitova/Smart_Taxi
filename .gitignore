@@ -1,0 +1,33 @@
+# Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.smarttaxi/
+
+# Backup and temporary files
+*.backup
+*.before-*
+*.save

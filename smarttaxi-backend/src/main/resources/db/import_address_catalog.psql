@@ -1,0 +1,42 @@
+\set ON_ERROR_STOP on
+BEGIN;
+CREATE TEMP TABLE address_catalog_import (
+    osm_type VARCHAR(10) NOT NULL,
+    osm_id BIGINT NOT NULL,
+    display_name TEXT NOT NULL,
+    street TEXT,
+    house_number TEXT,
+    locality TEXT,
+    object_name TEXT,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL
+) ON COMMIT DROP;
+
+\copy address_catalog_import(osm_type, osm_id, display_name, street, house_number, locality, object_name, latitude, longitude) FROM '/private/tmp/smarttaxi-osm/bishkek-address-catalog.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+
+INSERT INTO public.address_catalog (
+    osm_type, osm_id, display_name, street, house_number, locality,
+    object_name, latitude, longitude
+)
+SELECT osm_type, osm_id, display_name, street, house_number, locality,
+       object_name, latitude, longitude
+FROM address_catalog_import
+ON CONFLICT (osm_type, osm_id) DO UPDATE SET
+    display_name = EXCLUDED.display_name,
+    street = EXCLUDED.street,
+    house_number = EXCLUDED.house_number,
+    locality = EXCLUDED.locality,
+    object_name = EXCLUDED.object_name,
+    latitude = EXCLUDED.latitude,
+    longitude = EXCLUDED.longitude,
+    updated_at = CURRENT_TIMESTAMP
+WHERE (address_catalog.display_name, address_catalog.street,
+       address_catalog.house_number, address_catalog.locality,
+       address_catalog.object_name, address_catalog.latitude,
+       address_catalog.longitude)
+      IS DISTINCT FROM
+      (EXCLUDED.display_name, EXCLUDED.street, EXCLUDED.house_number,
+       EXCLUDED.locality, EXCLUDED.object_name, EXCLUDED.latitude,
+       EXCLUDED.longitude);
+
+COMMIT;
