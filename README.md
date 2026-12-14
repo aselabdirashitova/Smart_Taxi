@@ -94,3 +94,20 @@ Backend по умолчанию доступен на `http://localhost:8080`. �
 ## Статус
 
 Проект подготовлен как исходный код модульной системы Smart Taxi. Сборка и запуск в чистом окружении должны быть проверены отдельно после настройки PostgreSQL и переменных окружения.
+
+
+## 👥 Project Team
+
+Smart Taxi is a collaborative project developed by:
+
+| Contributor | GitHub |
+|---|---|
+| Asel Abdirashitova | [@aselabdirashitova](https://github.com/aselabdirashitova) |
+| Айша Шабданова | [@meow27meow37](https://github.com/meow27meow37) |
+
+### Collaboration
+
+Both contributors participated in the development of the Smart Taxi project, working together on its applications, backend and functionality.
+
+**Repository:** [Smart_Taxi](https://github.com/aselabdirashitova/Smart_Taxi)
+
