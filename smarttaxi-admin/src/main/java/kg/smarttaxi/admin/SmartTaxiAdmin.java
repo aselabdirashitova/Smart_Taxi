@@ -42,6 +42,7 @@ import kg.smarttaxi.common.admin.AdminDashboardSummary;
 import kg.smarttaxi.common.admin.AdminAnalyticsSummary;
 import kg.smarttaxi.common.admin.AdminComplaintSummary;
 import kg.smarttaxi.common.admin.AdminOrderDailyMetric;
+import kg.smarttaxi.admin.orders.AdminOrderApiClient;
 import kg.smarttaxi.common.admin.AdminOrderDetails;
 import kg.smarttaxi.common.admin.AdminOrderSummary;
 import kg.smarttaxi.common.admin.AdminPageResponse;
@@ -87,6 +88,7 @@ public class SmartTaxiAdmin extends Application {
     private TaxiMapCanvas dispatcherMap;
     private Timeline dispatcherRefreshTimer;
     private boolean dispatcherRefreshInFlight;
+    private boolean dispatcherOrdersRefreshInFlight = false;
     private final AdminDispatcherApiClient dispatcherApi = new AdminDispatcherApiClient();
 
     private final String[] sections = {
@@ -1244,7 +1246,6 @@ public class SmartTaxiAdmin extends Application {
         description.getStyleClass().add("admin-muted");
 
         Label status = new Label("Загрузка данных диспетчерской...");
-        status.getStyleClass().add("admin-muted");
 
         Button refresh = new Button("Обновить");
         refresh.getStyleClass().add("admin-secondary-button");
@@ -1253,6 +1254,7 @@ public class SmartTaxiAdmin extends Application {
         toolbar.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(toolbar.getChildren().get(1), Priority.ALWAYS);
 
+        // Карта
         dispatcherMap = new TaxiMapCanvas();
         dispatcherMap.setHeight(520);
 
@@ -1260,16 +1262,19 @@ public class SmartTaxiAdmin extends Application {
         mapHost.setMinHeight(480);
         dispatcherMap.widthProperty().bind(mapHost.widthProperty());
 
-        VBox mapCard = new VBox(10,
+        VBox mapCard = new VBox(
+                10,
                 new Label("Карта автомобилей"),
                 mapHost,
                 new Label("На карте отображаются только водители с актуальными GPS-координатами.")
         );
+
         mapCard.getStyleClass().add("admin-panel");
         mapCard.setPadding(new Insets(16));
         VBox.setVgrow(mapHost, Priority.ALWAYS);
         HBox.setHgrow(mapCard, Priority.ALWAYS);
 
+        // Список водителей
         ListView<JsonNode> driverList = new ListView<>();
         driverList.setPrefWidth(330);
         driverList.setMinWidth(280);
@@ -1299,7 +1304,10 @@ public class SmartTaxiAdmin extends Application {
                     default -> "#A8B5C8";
                 };
 
-                setText(name + "\n" + dispatcherStatusLabel(state) + " · " + plate + "\n" + gps);
+                setText(name + "\n"
+                        + dispatcherStatusLabel(state)
+                        + " · " + plate + "\n" + gps);
+
                 setStyle("-fx-text-fill: " + color + "; -fx-padding: 10px;");
             }
         });
@@ -1308,40 +1316,210 @@ public class SmartTaxiAdmin extends Application {
                 new Label("Водители"),
                 driverList
         );
+
         listCard.getStyleClass().add("admin-panel");
         listCard.setPadding(new Insets(16));
         listCard.setPrefWidth(350);
         VBox.setVgrow(driverList, Priority.ALWAYS);
 
         HBox mainArea = new HBox(16, mapCard, listCard);
-        mainArea.setMinHeight(540);
+        mainArea.setMinHeight(500);
         VBox.setVgrow(mainArea, Priority.ALWAYS);
 
+        // Активные заказы
+        Label ordersTitle = new Label("Активные заказы");
+        ordersTitle.getStyleClass().add("admin-card-title");
+
+        Label ordersStatus = new Label("Загрузка активных заказов...");
+        ordersStatus.getStyleClass().add("admin-muted");
+
+        TableView<AdminOrderSummary> activeOrders = new TableView<>();
+        activeOrders.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
+        );
+        activeOrders.setPrefHeight(220);
+        activeOrders.setPlaceholder(new Label("Активных заказов нет"));
+
+        TableColumn<AdminOrderSummary, String> orderId =
+                new TableColumn<>("Заказ");
+
+        orderId.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        "#" + c.getValue().id()
+                )
+        );
+
+        TableColumn<AdminOrderSummary, String> passenger =
+                new TableColumn<>("Пассажир");
+
+        passenger.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        Objects.toString(c.getValue().passengerName(), "—")
+                )
+        );
+
+        TableColumn<AdminOrderSummary, String> route =
+                new TableColumn<>("Маршрут");
+
+        route.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        Objects.toString(c.getValue().pickupAddress(), "—")
+                                + " → "
+                                + Objects.toString(
+                                c.getValue().destinationAddress(), "—"
+                        )
+                )
+        );
+
+        TableColumn<AdminOrderSummary, String> orderState =
+                new TableColumn<>("Статус");
+
+        orderState.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        dispatcherOrderStatusLabel(c.getValue().status())
+                )
+        );
+
+        TableColumn<AdminOrderSummary, String> fare =
+                new TableColumn<>("Стоимость");
+
+        fare.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        c.getValue().estimatedFare() == null
+                                ? "—"
+                                : c.getValue().estimatedFare().toPlainString()
+                                  + " "
+                                  + Objects.toString(
+                                c.getValue().currency(), ""
+                        )
+                )
+        );
+
+        activeOrders.getColumns().addAll(
+                orderId,
+                passenger,
+                route,
+                orderState,
+                fare
+        );
+
+        VBox ordersCard = new VBox(
+                10,
+                ordersTitle,
+                ordersStatus,
+                activeOrders
+        );
+
+        ordersCard.getStyleClass().add("admin-panel");
+        ordersCard.setPadding(new Insets(16));
+        VBox.setVgrow(activeOrders, Priority.ALWAYS);
+
+        // Подробности водителя
         VBox details = new VBox(8);
         details.getStyleClass().add("admin-panel");
         details.setPadding(new Insets(16));
-        details.getChildren().add(new Label("Выберите водителя для просмотра подробностей"));
 
-        driverList.getSelectionModel().selectedItemProperty().addListener(
-                (obs, oldDriver, newDriver) -> showDispatcherDetails(newDriver, details)
+        details.getChildren().add(
+                new Label("Выберите водителя для просмотра подробностей")
         );
 
-        content.getChildren().addAll(title, description, toolbar, mainArea, details);
+        driverList.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, oldDriver, newDriver) ->
+                        showDispatcherDetails(newDriver, details)
+                );
+
+        content.getChildren().addAll(
+                title,
+                description,
+                toolbar,
+                mainArea,
+                ordersCard,
+                details
+        );
+
         VBox.setVgrow(mainArea, Priority.ALWAYS);
 
-        refresh.setOnAction(event ->
-                refreshDispatcher(driverList, status, details, dispatcherMap)
+        // Ручное обновление
+        refresh.setOnAction(event -> {
+            refreshDispatcher(driverList, status, details, dispatcherMap);
+            refreshDispatcherOrders(activeOrders, ordersStatus);
+        });
+
+        // Автоматическое обновление каждые 5 секунд
+        TaxiMapCanvas currentMap = dispatcherMap;
+
+        dispatcherRefreshTimer = new Timeline(
+                new KeyFrame(Duration.seconds(5), event -> {
+                    refreshDispatcher(
+                            driverList,
+                            status,
+                            details,
+                            currentMap
+                    );
+
+                    refreshDispatcherOrders(activeOrders, ordersStatus);
+                })
         );
 
-        TaxiMapCanvas currentMap = dispatcherMap;
-        dispatcherRefreshTimer = new Timeline(
-                new KeyFrame(Duration.seconds(5),
-                        event -> refreshDispatcher(driverList, status, details, currentMap))
-        );
         dispatcherRefreshTimer.setCycleCount(Timeline.INDEFINITE);
         dispatcherRefreshTimer.play();
 
         refreshDispatcher(driverList, status, details, currentMap);
+        refreshDispatcherOrders(activeOrders, ordersStatus);
+    }
+    private void refreshDispatcherOrders(
+            TableView<AdminOrderSummary> table,
+            Label status
+    ) {
+        if (dispatcherOrdersRefreshInFlight) {
+            return;
+        }
+
+        dispatcherOrdersRefreshInFlight = true;
+        status.setText("Обновление заказов...");
+
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                return orderApi.list("", null, 0, 100);
+            } catch (Exception e) {
+                throw new java.util.concurrent.CompletionException(e);
+            }
+        }).whenComplete((response, error) -> Platform.runLater(() -> {
+            dispatcherOrdersRefreshInFlight = false;
+
+            if (error != null) {
+                status.setText("Ошибка загрузки заказов: " + safeMessage(error));
+                return;
+            }
+
+            List<AdminOrderSummary> activeOrders = response.items()
+                    .stream()
+                    .filter(order ->
+                            "DRIVER_ASSIGNED".equals(order.status())
+                                    || "DRIVER_ARRIVED".equals(order.status())
+                                    || "IN_PROGRESS".equals(order.status()))
+                    .toList();
+
+            table.getItems().setAll(activeOrders);
+
+            status.setText("Активных заказов: " + activeOrders.size());
+        }));
+    }
+    private String dispatcherOrderStatusLabel(String status) {
+
+        return switch (
+                Objects.toString(status, "")
+                        .toUpperCase(java.util.Locale.ROOT)
+                ) {
+            case "DRIVER_ASSIGNED" -> "Водитель назначен";
+            case "DRIVER_ARRIVED" -> "Водитель ожидает";
+            case "IN_PROGRESS" -> "В поездке";
+            case "COMPLETED" -> "Завершён";
+            case "CANCELLED" -> "Отменён";
+            case "NO_DRIVERS" -> "Нет водителей";
+            default -> "Неизвестен";
+        };
     }
 
     private void refreshDispatcher(

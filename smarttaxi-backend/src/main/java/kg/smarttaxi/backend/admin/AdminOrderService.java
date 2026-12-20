@@ -68,10 +68,14 @@ public class AdminOrderService {
         args.add((long) request.page() * request.size());
 
         List<AdminOrderSummary> items = jdbc.query(sql, (rs, row) -> new AdminOrderSummary(
-                rs.getLong("id"), rs.getString("status"), rs.getLong("passenger_id"),
-                rs.getString("full_name"), rs.getString("pickup_address"),
-                rs.getString("destination_address"), rs.getBigDecimal("estimated_fare"),
-                rs.getString("currency").trim(), timestamp(rs, "created_at")
+                rs.getLong("id"),
+                rs.getString("status"),
+                rs.getString("full_name"),
+                rs.getString("pickup_address"),
+                rs.getString("destination_address"),
+                rs.getBigDecimal("estimated_fare"),
+                rs.getString("currency").trim(),
+                rs.getString("created_at")
         ), args.toArray());
 
         int totalPages = totalElements == 0 ? 0

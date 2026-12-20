@@ -108,7 +108,7 @@ public class AdminPassengerService {
                 """, (rs, row) -> {
             Timestamp createdAt = rs.getTimestamp("created_at");
             return new AdminOrderSummary(rs.getLong("id"), rs.getString("status"),
-                    rs.getLong("passenger_id"), rs.getString("full_name"),
+                     rs.getString("full_name"),
                     rs.getString("pickup_address"), rs.getString("destination_address"),
                     rs.getBigDecimal("estimated_fare"), rs.getString("currency").trim(),
                     createdAt == null ? null : createdAt.toLocalDateTime().toString());
